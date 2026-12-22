@@ -8,9 +8,18 @@ services:
             - SERVER_NAME=Navidrome
             - SERVER_LOCK=true
             - SERVER_TYPE=navidrome
-            - SERVER_URL=http://192.168.1.233:4533
+            - SERVER_URL=https://music.wafield.cc
             # - REMOTE_URL=http://share.localhost # Used for compatibility with external functionality, such as custom sharing URLs on Navidrome
             - LEGACY_AUTHENTICATION=false
             - ANALYTICS_DISABLED=true
+        volumes:
+            - ./ng.conf.template:/etc/nginx/templates/default.conf.template:ro
+        networks:
+            - default
+            - navidrome_default
         ports:
             - 61980:9180
+
+networks:
+    navidrome_default:
+        external: true
